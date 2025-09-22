@@ -1,4 +1,5 @@
 ﻿using DisciplineProject.Models;
+using DisciplineProject.Dto.User;
 
 namespace DisciplineProject.Services.User
 {
@@ -10,7 +11,15 @@ namespace DisciplineProject.Services.User
         Task<ResponseModel<UserModel>> GetUserById(int idUser);
 
         // Buscar usuario a partir do id task
-        Task<ResponseModel<UserModel>> GetUserByTaskId(int taskId);
+        Task<ResponseModel<UserModel>> GetUserByTaskId(int idTask);
 
+        // Criar novo usuario
+        Task<ResponseModel<List<UserModel>>> CreateUser(CreateUserDto createUserDto);
+
+        // Editar usuário
+        Task<ResponseModel<List<UserModel>>> UpdateUser(UpdateUserDto updateUserDto);
+
+        // Remover usuario
+        Task<ResponseModel<List<UserModel>>> DeleteUser(int idUser);
     }
 }
