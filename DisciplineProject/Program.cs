@@ -1,4 +1,5 @@
 using DisciplineProject.Data;
+using DisciplineProject.Services.Task;
 using DisciplineProject.Services.User;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,6 +20,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Informando que a implementação dos metodos da interface estarão em services
 builder.Services.AddScoped<IUserInterface, UserService>();
+builder.Services.AddScoped<ITaskInterface, TaskService>();
 
 var app = builder.Build();
 

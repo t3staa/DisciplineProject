@@ -16,6 +16,28 @@ namespace DisciplineProject.Services.User
         }
 
         // Implementação dos metodos
+
+        public async Task<ResponseModel<List<UserModel>>> ListUsers()
+        {
+            ResponseModel<List<UserModel>> response = new ResponseModel<List<UserModel>>();
+            try
+            {
+                var users = await _context.Users.ToListAsync();
+
+                response.Data = users;
+                response.Message = "Todos os usuários foram retornados com sucesso!";
+                response.Status = true;
+
+                return response;
+            }
+            catch (Exception ex)
+            {
+                response.Message = ex.Message;
+                response.Status = false;
+                return response;
+            }
+        }
+
         public async Task<ResponseModel<UserModel>> GetUserById(int idUser)
         {
             ResponseModel<UserModel> response = new ResponseModel<UserModel>();
@@ -74,32 +96,11 @@ namespace DisciplineProject.Services.User
 
                 return response;
             }
-            catch(Exception ex)
-            {
-                response.Message = ex.Message;
-                response.Status = false;
-
-                return response;
-            }
-        }
-
-        public async Task<ResponseModel<List<UserModel>>> ListUsers()
-        {
-            ResponseModel<List<UserModel>> response = new ResponseModel<List<UserModel>>();
-            try
-            {
-                var users = await _context.Users.ToListAsync();
-
-                response.Data = users;
-                response.Message = "Todos os usuários foram retornados com sucesso!";
-                response.Status = true;
-
-                return response;
-            }
             catch (Exception ex)
             {
                 response.Message = ex.Message;
                 response.Status = false;
+
                 return response;
             }
         }
