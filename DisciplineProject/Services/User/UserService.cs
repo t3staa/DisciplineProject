@@ -43,7 +43,7 @@ namespace DisciplineProject.Services.User
             ResponseModel<UserModel> response = new ResponseModel<UserModel>();
             try
             {
-                var user = await _context.Users.FirstOrDefaultAsync(userBd => userBd.Id == idUser);
+                var user = await _context.Users.FirstOrDefaultAsync(userDb => userDb.Id == idUser);
 
                 if (user == null)
                 {
